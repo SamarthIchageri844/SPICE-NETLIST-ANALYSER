@@ -1,67 +1,61 @@
-# SPICE Netlist Analyzer
+# ⚡ SPICE Netlist Analyzer
 
-Welcome to the SPICE Netlist Analyzer! 
+[![Python](https://img.shields.io/badge/Python-3.10+-blue.svg)](https://www.python.org/)
+[![FastAPI](https://img.shields.io/badge/FastAPI-Framework-green.svg)](https://fastapi.tiangolo.com/)
+[![PyQt6](https://img.shields.io/badge/GUI-PyQt6-red.svg)](https://www.riverbankcomputing.com/software/pyqt/)
 
-This project was built to bring the power of Python to electrical circuit analysis. It’s designed as a lightweight, modular toolkit that helps you parse, validate, and analyze SPICE netlist files—the text-based blueprints of electrical circuits.
+A comprehensive toolkit for parsing, validating, and analyzing SPICE electrical circuit netlists. 
 
-Whether you're looking for a quick DC operating point analysis for a simple voltage divider or building out a more complex simulation engine, this project provides the solid foundation you need.
+---
 
-## The "Brain" and the "Faces"
-Under the hood, this project is split into two parts:
-1.  **The Brain (`circuitlib/`)**: A clean, type-checked Python core that handles all the heavy lifting: parsing text, mapping circuit graphs, catching design errors (like dangling nodes), and solving DC node voltages.
-2.  **The Faces (`desktop/` & `web/`)**: Two friendly interfaces built on top of that brain. You can use the local PyQt desktop app for offline analysis, or the Streamlit web app for a quick, browser-based experience.
-
-## Getting Up and Running
-
-Since this project consists of multiple parts, we’ll set it up by installing the core dependencies.
-
-### 1. Setup your environment
-First, ensure you have Python installed, then set up a virtual environment to keep things tidy:
-
-```bash
-# Navigate to the project folder
-cd ~/circuit-tools
-
-# Create and activate a virtual environment
-python3 -m venv venv
-source venv/bin/activate
+### 📡 The Circuit Architecture
+```text
+      [ Voltage Source ]          [ Resistor ]
+           (V1)                      (R1)
+      +----[ 10V ]----+------------+---[ 1kΩ ]---+
+      |               |            |            |
+     [0]            (Node 1)     (Node 2)      [0]
+      |               |            |            |
+      +---------------+------------+---[ 1kΩ ]---+
+                                    [ Resistor ]
+                                       (R2)
 ```
 
-### 2. Install dependencies
-Because the project structure is modular, we install the core dependencies directly:
+This project acts as an "electrical interpreter." It takes raw text netlists and breathes life into them by calculating voltages, validating connections, and visualizing circuit topologies.
 
+## 🧠 The "Brain" and the "Faces"
+*   **The Brain (`circuitlib/`)**: A clean, type-checked Python engine. It handles all the heavy lifting: parsing, graphing, error catching, and DC nodal analysis.
+*   **The Faces (`desktop/` & `web/`)**: Two friendly interfaces powered by the same engine. Use the **PyQt6 Desktop App** for deep-dive local analysis or the **Streamlit Web App** for quick browser-based simulation.
+
+---
+
+## 🚀 Getting Started
+
+### 1. The Setup
 ```bash
+cd ~/circuit-tools
+python3 -m venv venv
+source venv/bin/activate
 pip install numpy networkx scipy matplotlib fastapi uvicorn streamlit PyQt6 pytest mypy
 ```
 
-### 3. Running the Tools
+### 2. Launching
+*Remember to export your path:* `export PYTHONPATH=$(pwd)`
 
-Make sure to set your Python path so the apps can find the `circuitlib` core:
-```bash
-export PYTHONPATH=$(pwd)
-```
+*   **Desktop App:** 🖥️ 
+    `python3 desktop/main.py`
+*   **Web App:** 🌐 
+    *   Backend: `uvicorn web.backend.main:app --reload`
+    *   Frontend: `streamlit run web/frontend/app.py`
 
-**Desktop App:**
-```bash
-python3 desktop/main.py
-```
+---
 
-**Web App:**
-*In one terminal tab (Backend):*
-```bash
-uvicorn web.backend.main:app --reload
-```
-*In a second terminal tab (Frontend):*
-```bash
-streamlit run web/frontend/app.py
-```
-
-## Testing
-We take reliability seriously. You can verify the engine is working perfectly by running our test suite:
+## 🧪 Testing the Engine
+We take engineering reliability seriously. Run the test suite to verify your engine:
 
 ```bash
 PYTHONPATH=. pytest circuitlib/tests/test_parser.py
 ```
 
 ---
-*Built with passion for electrical engineering and clean Python code.*
+*Built with ⚡, ☕, and clean Python code.*
